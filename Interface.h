@@ -1,30 +1,63 @@
 #pragma once
+
 #include <string>
+#include <vector>
+#include "data.h"
 
-namespace ensiie
-{   /**
-	* @brief Convert a double to a string formatted for Excel (with comma as decimal separator).*/
-    std::string toExcelStr(double value);
 
-    class Interface
-    {
+namespace ensiie {
+
+    /**
+     * @brief Interface to comunicate with Excel
+     * * This class handles the parsing of command-line arguments.
+     */
+
+    class Interface {
     public:
         /**
-         * @brief Generate a CSV file with data for Excel charts (Price vs S, Delta vs S).
-         * * @param filename Output file name (e.g. "results.csv").
-         * @param t Initial time.
-		 * @param T Maturity time.
-		 * @param S0 Initial (spot) price.
-		 * @param r Risk-free interest rate.
-		 * @param sigma Underlying asset's volatility.
-		 * @param N Number of Monte Carlo Simulations.
-		 * @param dS Price grid step.
-		 * @param M Number of discrete price nodes.
-		 * @param optionStr Option type as string (\"call\" or \"put\", any casing).
+         * @brief Constructor that initializes the interface with command-line arguments.
+         * @param argc Number of command-line arguments.
+         * @param argv Array of command-line argument strings.
          */
-        static void exportGraphsData(
-            const std::string& filename,  //File name
-            double t, double T, double S0, double r, double sigma,
-            int N, double dS, int M, const std::string& type);
+        Interface(int argc, char* argv[]);
+
+        /**
+         * @brief Main execution entry point.
+         */
+        void run();
+
+    private:
+        /**
+         * @struct InputArgs
+         * @brief Internal structure to store parsed market and simulation parameters.
+         */
+        struct InputArgs {
+            std::string type;  
+            double t;          
+            double T;          
+            double S0;         
+            double r;          
+            double sigma;      
+            double dS;         
+            int N;             
+            int M;             
+            unsigned long seed;
+        } args_;
+
+        /**
+         * @brief Converts raw command-line strings into numeric data.
+         * @param argc Number of arguments.
+         * @param argv Array of strings.
+         */
+        void parse_arguments(int argc, char* argv[]);
+
+        /**
+         * @brief Calculates Price and all Greeks (Delta, Gamma, Theta, Rho, Vega) 
+         */
+        void run_pricing_mode();
+        /**
+        * @brief Calculates and prints M rows of: Spot;Price;Delta.         */
+        void run_graph_mode();
     };
 }
+ 

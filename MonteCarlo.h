@@ -19,7 +19,7 @@ namespace ensiie
          * Builds the time grid and immediately simulates the paths.
          */
         MonteCarlo(double t, double T, double S0, double r, double sigma,
-            int N, double dS, int M, const std::string& optionStr, unsigned long seed = 0); //Maybe add seed
+            int N, double dS, int M, const std::string& optionStr, unsigned long seed); //Maybe add seed
 
         /**
          * @brief (Re)simulate all GBM paths using antithetic variates.
@@ -46,7 +46,6 @@ namespace ensiie
         double dt_;                        ///< Time step size (e.g. 1/365)
         std::vector<double> timeGrid_;     ///< Time grid of size Nt_ + 1
         std::vector<std::vector<double>> paths_; ///< N_ x (Nt_ + 1) matrix
-        unsigned long seed_; 
 
         /** @brief Build the time grid from t_ to T_ using dt_. */
         void build_time_grid();
